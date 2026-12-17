@@ -38,6 +38,7 @@ English. No backend.
 | `src/logic.js` | listing search, lakh and crore format, visit message. Tested in `test/`. |
 | `src/fx.tsx` | Scroll reveal, card tilt, smooth scroll, headline words, photo strip, photo placeholder |
 | `src/fx.css` | Shared animations and reduced-motion switch-off |
+| `src/sections.tsx` | How-it-works steps, questions and closing band |
 | `src/index.css` | Theme colours, fonts, buttons |
 | `public/photos/` | a1, a2, a3, a6, hero, s1, s2, s3, s4, s5, s6 (webp) |
 | `PHOTOS.md` | Source and licence of every photo |
@@ -56,6 +57,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 - Added a Content Security Policy to the built page.
 - Redesign: width up to 1550px, photo hero, CC0 stock photos, animated placeholders, scroll reveal,
   parallax-style motion, card tilt, photo strip, progress line, smooth scrolling.
+
+- Section polish: sticky header, how-it-works steps, questions, closing photo band.
 
 ## Still to do
 

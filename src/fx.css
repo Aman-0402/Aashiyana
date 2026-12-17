@@ -61,3 +61,28 @@ body { overflow-x: clip; }
 
 /* Lenis does the smoothing; native smooth scrolling would fight it. */
 html.lenis { scroll-behavior: auto; }
+
+/* How it works, questions and closing band. --accent and --surface come from each site. */
+.steps { display: grid; gap: 1rem; margin-top: 2rem; }
+@media (min-width: 48rem) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { border-top: 3px solid var(--accent); background: var(--surface); border-radius: 0 0 1rem 1rem; padding: 1.5rem; }
+.step-no { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 800; }
+.steps h3 { margin-top: 1rem; font-size: 1.25rem; font-weight: 800; }
+.steps p { margin-top: 0.5rem; opacity: 0.8; }
+
+.faq { display: grid; gap: 0.75rem; margin-top: 2rem; align-items: start; }
+@media (min-width: 64rem) { .faq { grid-template-columns: 1fr 1fr; } }
+.faq details { background: var(--surface); border-radius: 1rem; padding: 0 1.25rem; }
+.faq summary { display: flex; min-height: 3.5rem; cursor: pointer; list-style: none; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 700; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { flex: none; transition: rotate 0.25s ease; }
+.faq details[open] summary svg { rotate: 45deg; }
+.faq details p { padding-bottom: 1.25rem; opacity: 0.8; }
+
+.band { position: relative; isolation: isolate; display: grid; min-height: 22rem; place-items: center; overflow: clip; text-align: center; color: #fff; }
+.band > .drift { position: absolute; inset: 0; z-index: -2; }
+.band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(10 10 14 / 0.65); }
+.band-text { padding-block: 4rem; }
+.band-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+.band-actions a { display: inline-flex; min-height: 3rem; align-items: center; gap: 0.5rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); padding: 0 1.5rem; font-weight: 800; transition: transform 0.2s ease; }
+.band-actions a:hover { transform: translateY(-2px); }

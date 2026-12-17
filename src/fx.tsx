@@ -63,9 +63,9 @@ export function useFx() {
 export function Words({ text, from = 0 }: { text: string; from?: number }) {
   return (
     <>
-      {text.split(" ").map((w, i) => (
+      {text.split(" ").map((w, i, words) => (
         <span key={i} className="word" style={{ animationDelay: `${(from + i) * 90}ms` }}>
-          {w}{" "}
+          {w}{i < words.length - 1 ? " " : ""}
         </span>
       ))}
     </>

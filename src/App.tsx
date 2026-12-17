@@ -3,6 +3,7 @@ import { BedDouble, Building2, House, LandPlot, MapPin, MessageCircle, Phone, Ru
 import { money, search, visitMessage, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, PhotoStrip, useFx, Words } from "./fx";
+import { Band, Faq, Steps } from "./sections";
 
 type Listing = (typeof PLACE.listings)[number];
 
@@ -37,9 +38,11 @@ export default function App() {
       <div className="progress bg-clay" aria-hidden />
       <p className="bg-ink px-4 py-2 text-center text-sm text-white">Sample website. All properties, prices and the address are made up.</p>
 
-      <header className="wrap flex items-center justify-between gap-3 py-4">
+      <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
+        <div className="wrap flex items-center justify-between gap-3 py-3">
         <a href="#top" className="flex items-center gap-2 font-display text-2xl font-semibold text-forest"><House aria-hidden />{PLACE.name}</a>
         <a className="btn" href="#listings">See properties</a>
+        </div>
       </header>
 
       <section id="top" className="hero-photo flex min-h-[72svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_25%,color-mix(in_oklab,var(--color-page)_70%,transparent)_65%,transparent)]">
@@ -73,7 +76,7 @@ export default function App() {
       <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
 
       <main>
-        <section id="listings" className="wrap pb-16">
+        <section id="listings" className="wrap py-12">
           <h2 className="title" data-reveal aria-live="polite">{found.length} {found.length === 1 ? "property" : "properties"} to {deal}</h2>
           {found.length === 0 && (
             <p className="mt-4 text-muted">Nothing matches. <button type="button" className="cursor-pointer font-bold text-forest underline" onClick={() => { setBeds(0); setMax(0); }}>Clear filters</button></p>
@@ -102,6 +105,9 @@ export default function App() {
             })}
           </div>
         </section>
+        <Steps title="From search to site visit" steps={[["Filter","Choose buy or rent, bedrooms and budget."],["Request a visit","Pick a property and a date and send on WhatsApp."],["See it in person","The dealer confirms the time and shows you the place."]]} />
+        <Faq items={[["Are these real properties?","No. Every listing here is made up for this sample."],["Do I pay to request a visit?","No. This website takes no payment."],["Can I ask about a home loan or papers?","Yes. Ask the dealer on WhatsApp and check documents yourself before paying anyone."],["I want to sell or rent out my property.","Send the details on WhatsApp."]]} />
+        <Band image="s1" title="Found one you like?"><a href="#listings">See properties</a></Band>
       </main>
 
       <dialog ref={dialog} aria-labelledby="visit-title" className="m-auto w-[min(26rem,calc(100%-2rem))] rounded-2xl bg-white p-6 text-ink backdrop:bg-ink/60">
