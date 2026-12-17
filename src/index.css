@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --color-page: oklch(96.5% 0.015 85);
+  --color-ink: oklch(26% 0.04 160);
+  --color-muted: oklch(48% 0.035 160);
+  --color-line: oklch(87% 0.025 85);
+  --color-forest: oklch(34% 0.07 160);
+  --color-clay: oklch(56% 0.13 45);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+body { background: var(--color-page); color: var(--color-ink); }
+
+@utility wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+@utility label { @apply grid gap-1 text-sm font-bold; }
+@utility field { @apply min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 text-base font-normal text-ink; }
+@utility title { @apply font-display text-4xl font-semibold md:text-5xl; }
+
+@keyframes rise { from { opacity: 0; translate: 0 1rem; } }
+.rise { animation: rise 0.5s ease both; }
+
+@layer components {
+  .btn { display: inline-flex; min-height: 2.75rem; cursor: pointer; align-items: center; justify-content: center; gap: 0.5rem;
+    border-radius: 0.75rem; border: 2px solid var(--color-forest); padding: 0 1.2rem; color: var(--color-forest); font-weight: 800; transition: transform 0.2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-solid { background: var(--color-forest); color: white; }
+}
+
+:focus-visible { outline: 3px solid var(--color-clay); outline-offset: 2px; }
