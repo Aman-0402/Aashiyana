@@ -1,26 +1,64 @@
-# Agent rules and project notes
+# Aashiyana: agent rules, map and progress
 
-## Goal
-
-Aashiyana is a frontend-only sample website for property dealers, shown to owners in Bokaro Steel City to sell them
-a website. React, Vite, Tailwind. English. No backend.
-
-## Editing
-
-- Name, phone, address, hours, prices and the "Website by" line: `src/site.ts`.
-- Logic (filters, WhatsApp messages): `src/logic.js`, tested in `test/`.
-- Commands: `npm run dev` (port 5187), `npm test`, `npm run check`, `npm run build`.
-- Live: https://aman-0402.github.io/Aashiyana/
+Read this first, then open only the files your task touches.
 
 ## Rules
 
-- After every change, commit and push to `origin/main` without waiting to be asked.
-- No `Co-Authored-By` line or other co-author or tool attribution in commits.
-- Add a log entry below with every change.
-- Keep the "Sample website" banner and `noindex`. No real business's name, prices or photos, no
-  invented reviews or ratings. No online payment.
-- This repository is public: no lead data, no secrets.
+1. **Commit and push to `origin/main` after every change**, without waiting to be asked.
+2. **No co-author.** No `Co-Authored-By` line or any other co-author or tool attribution in commits.
+3. Add an entry to "Progress" below with every change, and keep "Still to do" current.
+4. Keep the "Sample website" banner and `noindex`. No real business's name, prices or photos, no invented
+   reviews or ratings. No online payment.
+5. This repository is public: no lead data, no secrets.
+6. Respect `prefers-reduced-motion`. Keep the page free of sideways scroll from 320px to 2560px.
+7. Content width is at most 1550px (`wrap` in `src/index.css`).
 
-## Log
+## Goal
 
-- First version of the real estate demo.
+A frontend-only sample website for property dealers, shown to owners in Bokaro Steel City to sell them a website.
+English. No backend.
+
+- Live: https://aman-0402.github.io/Aashiyana/
+- Code: https://github.com/Aman-0402/Aashiyana
+- Stack: React 19, TypeScript, Vite 8, Tailwind CSS 4, lucide-react, Lenis (smooth scroll).
+
+## What the site has
+
+- Buy or rent, bedroom and budget filters
+- Listing cards
+- Site visit dialog
+- Phone action bar
+
+## File map
+
+| File | What it holds |
+|---|---|
+| `src/site.ts` | Name, phone, address, hours, prices, "Website by" line. Start here to adapt it for a client. |
+| `src/App.tsx` | Page layout and sections |
+| `src/logic.js` | listing search, lakh and crore format, visit message. Tested in `test/`. |
+| `src/fx.tsx` | Scroll reveal, card tilt, smooth scroll, headline words, photo strip, photo placeholder |
+| `src/fx.css` | Shared animations and reduced-motion switch-off |
+| `src/index.css` | Theme colours, fonts, buttons |
+| `public/photos/` | a1, a2, a3, a6, hero, s1, s2, s3, s4, s5, s6 (webp) |
+| `PHOTOS.md` | Source and licence of every photo |
+| `vite.config.ts` | Base path `/Aashiyana/` and the Content Security Policy added at build |
+| `.github/workflows/pages.yml` | Test, type check, build and deploy on every push |
+
+## Commands
+
+`npm run dev` (port 5187), `npm test`, `npm run check`, `npm run build`.
+
+If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run rerun <run id>`.
+
+## Progress
+
+- First version of the real estate demo: features above, tests, GitHub Pages deploy.
+- Added a Content Security Policy to the built page.
+- Redesign: width up to 1550px, photo hero, CC0 stock photos, animated placeholders, scroll reveal,
+  parallax-style motion, card tilt, photo strip, progress line, smooth scrolling.
+
+## Still to do
+
+- Real business name, phone number, address and prices from the client (`src/site.ts`).
+- The owner's own photos in place of the stock ones.
+- Accessibility audit, speed budget and uptime monitoring have not been done.

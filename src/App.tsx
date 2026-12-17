@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { BedDouble, Building2, House, LandPlot, MapPin, MessageCircle, Phone, Ruler, X } from "lucide-react";
 import { money, search, visitMessage, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
+import { photo, PhotoStrip, useFx, Words } from "./fx";
 
 type Listing = (typeof PLACE.listings)[number];
 
@@ -9,6 +10,7 @@ const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`
 const budgets = { buy: [2500000, 5000000, 10000000], rent: [8000, 12000, 20000] };
 
 export default function App() {
+  useFx();
   const [deal, setDeal] = useState<"buy" | "rent">("buy");
   const [beds, setBeds] = useState(0);
   const [max, setMax] = useState(0);
@@ -32,6 +34,7 @@ export default function App() {
 
   return (
     <>
+      <div className="progress bg-clay" aria-hidden />
       <p className="bg-ink px-4 py-2 text-center text-sm text-white">Sample website. All properties, prices and the address are made up.</p>
 
       <header className="wrap flex items-center justify-between gap-3 py-4">
@@ -39,12 +42,14 @@ export default function App() {
         <a className="btn" href="#listings">See properties</a>
       </header>
 
-      <section id="top" className="wrap py-10 md:py-16">
+      <section id="top" className="hero-photo flex min-h-[72svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_25%,color-mix(in_oklab,var(--color-page)_70%,transparent)_65%,transparent)]">
+        <img src={photo("hero")} alt="" fetchPriority="high" />
+        <div className="wrap">
         <p className="font-bold uppercase tracking-widest text-clay">{PLACE.tagline}</p>
-        <h1 className="mt-4 max-w-3xl font-display text-5xl font-semibold leading-tight text-balance md:text-7xl">Find a home you can walk into.</h1>
-        <p className="mt-5 max-w-xl text-lg text-muted">Filter by budget and bedrooms, then ask for a site visit on WhatsApp.</p>
+        <h1 className="mt-4 max-w-3xl font-display text-5xl font-semibold leading-tight text-balance md:text-7xl"><Words text="Find a home you can walk into." /></h1>
+        <p className="mt-5 max-w-xl text-lg text-ink">Filter by budget and bedrooms, then ask for a site visit on WhatsApp.</p>
 
-        <div className="mt-8 grid gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:grid-cols-3">
+        <div className="mt-8 grid max-w-4xl gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:grid-cols-3">
           <label className="label">I want to
             <select className="field" value={deal} onChange={(e) => { setDeal(e.target.value as "buy" | "rent"); setMax(0); }}>
               <option value="buy">Buy</option><option value="rent">Rent</option>
@@ -62,20 +67,26 @@ export default function App() {
             </select>
           </label>
         </div>
+        </div>
       </section>
+
+      <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
 
       <main>
         <section id="listings" className="wrap pb-16">
-          <h2 className="title" aria-live="polite">{found.length} {found.length === 1 ? "property" : "properties"} to {deal}</h2>
+          <h2 className="title" data-reveal aria-live="polite">{found.length} {found.length === 1 ? "property" : "properties"} to {deal}</h2>
           {found.length === 0 && (
             <p className="mt-4 text-muted">Nothing matches. <button type="button" className="cursor-pointer font-bold text-forest underline" onClick={() => { setBeds(0); setMax(0); }}>Clear filters</button></p>
           )}
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {found.map((l) => {
               const Icon = l.beds === 0 ? LandPlot : l.title.includes("house") ? House : Building2;
               return (
-                <article key={l.id} className="rise overflow-hidden rounded-2xl border border-line bg-white transition-transform hover:-translate-y-1">
-                  <div className="grid aspect-[16/9] place-items-center bg-linear-to-br from-forest to-clay text-white/90"><Icon size={64} strokeWidth={1.2} aria-hidden /></div>
+                <article key={l.id} data-reveal data-tilt className="overflow-hidden rounded-2xl border border-line bg-white">
+                  <div className="ph zoom grid aspect-[16/9] place-items-center text-white/90 [--ph-a:var(--color-forest)] [--ph-b:var(--color-clay)]">
+                    <Icon size={64} strokeWidth={1.2} aria-hidden />
+                    {l.photo && <img className="absolute inset-0" src={photo(l.photo)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />}
+                  </div>
                   <div className="grid gap-2 p-5">
                     <p className="font-display text-2xl font-semibold text-forest">{money(l.price)}{l.deal === "rent" && <span className="text-base"> per month</span>}</p>
                     <h3 className="text-lg font-bold">{l.title}</h3>
