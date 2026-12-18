@@ -32,13 +32,6 @@ html, body { overflow-x: clip; }
 }
 @keyframes drift-y { from { translate: 0 -6%; } to { translate: 0 6%; } }
 
-/* Reading progress line. */
-.progress { display: none; }
-@supports (animation-timeline: scroll()) {
-  .progress { display: block; position: fixed; inset: 0 0 auto; z-index: 50; height: 4px; transform-origin: left; animation: grow linear both; animation-timeline: scroll(); }
-}
-@keyframes grow { from { transform: scaleX(0); } }
-
 .strip { overflow: hidden; }
 .strip-track { display: flex; width: max-content; gap: 1rem; padding-right: 1rem; animation: strip 45s linear infinite; }
 .strip-track img { width: clamp(12rem, 22vw, 20rem); aspect-ratio: 4 / 3; border-radius: 1rem; object-fit: cover; }

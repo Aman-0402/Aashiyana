@@ -39,6 +39,7 @@ English. No backend.
 | `src/fx.tsx` | Scroll reveal, card tilt, smooth scroll, headline words, photo strip, photo placeholder |
 | `src/fx.css` | Shared animations and reduced-motion switch-off |
 | `src/sections.tsx` | How-it-works steps, questions and closing band |
+| `src/Hero3D.tsx`, `src/wants3d.ts` | 3D object in the hero, loaded on demand |
 | `src/index.css` | Theme colours, fonts, buttons |
 | `public/photos/` | a1, a2, a3, a6, hero, s1, s2, s3, s4, s5, s6 (webp) |
 | `PHOTOS.md` | Source and licence of every photo |
@@ -61,6 +62,9 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 - Section polish: sticky header, how-it-works steps, questions, closing photo band.
 
 - Fixed sideways scrolling on phones before reveal animations ran (`overflow-x: clip` on html and body).
+
+- Three.js hero (`src/Hero3D.tsx`): a small house on a lawn that turns slowly. Only for screens 760px and wider with WebGL and no reduced-motion setting; separate ~134 KB (gzip) file so phones never download it. `src/wants3d.ts` holds the check and must not import Three.js.
+- Removed the scroll progress line at the top of the page.
 
 ## Still to do
 

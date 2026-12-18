@@ -1,9 +1,13 @@
-import { useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useRef, useState, type FormEvent } from "react";
 import { BedDouble, Building2, House, LandPlot, MapPin, MessageCircle, Phone, Ruler, X } from "lucide-react";
 import { money, search, visitMessage, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Steps } from "./sections";
+import { wants3D } from "./wants3d";
+
+// Three.js is a separate file that only the visitors who get the 3D hero download.
+const Hero3D = lazy(() => import("./Hero3D"));
 
 type Listing = (typeof PLACE.listings)[number];
 
@@ -12,6 +16,7 @@ const budgets = { buy: [2500000, 5000000, 10000000], rent: [8000, 12000, 20000] 
 
 export default function App() {
   useFx();
+  const [show3D] = useState(wants3D);
   const [deal, setDeal] = useState<"buy" | "rent">("buy");
   const [beds, setBeds] = useState(0);
   const [max, setMax] = useState(0);
@@ -35,7 +40,6 @@ export default function App() {
 
   return (
     <>
-      <div className="progress bg-clay" aria-hidden />
       <p className="bg-ink px-4 py-2 text-center text-sm text-white">Sample website. All properties, prices and the address are made up.</p>
 
       <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
@@ -47,12 +51,13 @@ export default function App() {
 
       <section id="top" className="hero-photo flex min-h-[72svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_25%,color-mix(in_oklab,var(--color-page)_70%,transparent)_65%,transparent)]">
         <img src={photo("hero")} alt="" fetchPriority="high" />
-        <div className="wrap">
+        {show3D && <Suspense fallback={null}><Hero3D /></Suspense>}
+        <div className="wrap relative">
         <p className="font-bold uppercase tracking-widest text-clay">{PLACE.tagline}</p>
         <h1 className="mt-4 max-w-3xl font-display text-5xl font-semibold leading-tight text-balance md:text-7xl"><Words text="Find a home you can walk into." /></h1>
         <p className="mt-5 max-w-xl text-lg text-ink">Filter by budget and bedrooms, then ask for a site visit on WhatsApp.</p>
 
-        <div className="mt-8 grid max-w-4xl gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:grid-cols-3">
+        <div className="mt-8 grid max-w-2xl gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:grid-cols-3">
           <label className="label">I want to
             <select className="field" value={deal} onChange={(e) => { setDeal(e.target.value as "buy" | "rent"); setMax(0); }}>
               <option value="buy">Buy</option><option value="rent">Rent</option>
