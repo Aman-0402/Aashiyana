@@ -3,7 +3,7 @@ import { BedDouble, Building2, House, LandPlot, MapPin, MessageCircle, Phone, Ru
 import { money, search, visitMessage, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
-import { Band, Faq, Steps } from "./sections";
+import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { wants3D } from "./wants3d";
 
@@ -13,8 +13,8 @@ const Hero3D = lazy(() => import("./Hero3D"));
 type Listing = (typeof PLACE.listings)[number];
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
-const NAV = [["Home", ""], ["Properties", "properties/"], ["About", "about/"], ["Contact", "contact/"]] as const;
-const current = { home: "", main: "properties/", about: "about/", contact: "contact/" }[page];
+const NAV = [["Home", ""], ["Properties", "properties/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
+const current = { home: "", main: "properties/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const query = new URLSearchParams(location.search);
 const budgets = { buy: [2500000, 5000000, 10000000], rent: [8000, 12000, 20000] };
@@ -56,7 +56,6 @@ export default function App() {
 
   return (
     <>
-      <p className="bg-ink px-4 py-2 text-center text-sm text-white">Sample website. All properties, prices and the address are made up.</p>
 
       <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
         <div className="wrap flex items-center justify-between gap-3 py-3">
@@ -66,6 +65,9 @@ export default function App() {
           </nav>
           <a className="btn" href={href("properties/")}>See properties</a>
         </div>
+        <nav aria-label="Pages (phone)" className="wrap flex gap-5 overflow-x-auto pb-2 text-sm font-bold whitespace-nowrap md:hidden">
+          {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
+        </nav>
       </header>
 
       <main>
@@ -182,14 +184,18 @@ export default function App() {
             <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
               <div data-reveal>
                 <h2 className="title">Homes for every budget</h2>
-                <p className="mt-4 text-lg text-muted">
-                  Aashiyana is a sample property dealer. Replace this with the owner's story: years in the city, areas covered and how the dealer works.
-                </p>
-                <p className="mt-3 text-lg text-muted">Everything on this page is placeholder text and stock photography.</p>
+                <p className="mt-4 text-lg text-muted">Aashiyana helps families buy, rent and sell homes in Bokaro Steel City. We visit every property ourselves, share honest details and help you check the papers before you pay anyone. Tell us your budget and what matters to you, and we will line up the right visits.</p>
               </div>
               <Pic name="s4" alt="" className="zoom aspect-[4/3] rounded-2xl" />
             </section>
-        <Faq items={[["Are these real properties?","No. Every listing here is made up for this sample."],["Do I pay to request a visit?","No. This website takes no payment."],["Can I ask about a home loan or papers?","Yes. Ask the dealer on WhatsApp and check documents yourself before paying anyone."],["I want to sell or rent out my property.","Send the details on WhatsApp."]]} />
+        <Faq items={[["Are the listings up to date?","Details are shared by the dealer on WhatsApp. Always visit and check the papers before paying."],["Do I pay to request a visit?","No. This website takes no payment."],["Can I ask about a home loan or papers?","Yes. Ask the dealer on WhatsApp and check documents yourself before paying anyone."],["I want to sell or rent out my property.","Send the details on WhatsApp."]]} />
+          </>
+        )}
+
+        {page === "gallery" && (
+          <>
+            <Head title="Gallery" text="A look around." image="s6" />
+            <Gallery names={["hero","a1","a2","a3","a6","s1","s2","s3","s4","s5","s6"]} />
           </>
         )}
 
