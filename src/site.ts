@@ -5,6 +5,7 @@ export const PLACE = {
   // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
   phone: "",
   address: "Sector 4, Bokaro Steel City, Jharkhand (sample address)",
+  mapQuery: "Sector 4, Bokaro Steel City",
   hoursText: "Monday to Saturday, 10 am to 7 pm",
   // Sample listings. None of these is a real property.
   // price: rupees to buy, or rupees per month to rent. beds 0 means a plot.

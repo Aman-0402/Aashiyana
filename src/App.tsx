@@ -2,8 +2,9 @@ import { lazy, Suspense, useRef, useState, type FormEvent } from "react";
 import { BedDouble, Building2, House, LandPlot, MapPin, MessageCircle, Phone, Ruler, X } from "lucide-react";
 import { money, search, visitMessage, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
-import { photo, PhotoStrip, useFx, Words } from "./fx";
+import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Steps } from "./sections";
+import { href, page } from "./nav";
 import { wants3D } from "./wants3d";
 
 // Three.js is a separate file that only the visitors who get the 3D hero download.
@@ -12,14 +13,18 @@ const Hero3D = lazy(() => import("./Hero3D"));
 type Listing = (typeof PLACE.listings)[number];
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
+const NAV = [["Home", ""], ["Properties", "properties/"], ["About", "about/"], ["Contact", "contact/"]] as const;
+const current = { home: "", main: "properties/", about: "about/", contact: "contact/" }[page];
+const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
+const query = new URLSearchParams(location.search);
 const budgets = { buy: [2500000, 5000000, 10000000], rent: [8000, 12000, 20000] };
 
 export default function App() {
   useFx();
   const [show3D] = useState(wants3D);
-  const [deal, setDeal] = useState<"buy" | "rent">("buy");
-  const [beds, setBeds] = useState(0);
-  const [max, setMax] = useState(0);
+  const [deal, setDeal] = useState<"buy" | "rent">(query.get("deal") === "rent" ? "rent" : "buy");
+  const [beds, setBeds] = useState(Number(query.get("beds")) || 0);
+  const [max, setMax] = useState(Number(query.get("max")) || 0);
   const [picked, setPicked] = useState<Listing | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const found = search(PLACE.listings, { deal, beds, max }) as Listing[];
@@ -38,18 +43,35 @@ export default function App() {
     dialog.current?.close();
   };
 
+
+  const Head = ({ title, text, image }: { title: string; text: string; image: string }) => (
+    <section className="hero-photo flex min-h-[34svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_25%,color-mix(in_oklab,var(--color-page)_72%,transparent)_65%,transparent)]">
+      <img src={photo(image)} alt="" fetchPriority="high" />
+      <div className="wrap relative">
+        <h1 className="font-display text-5xl font-semibold leading-tight text-balance md:text-7xl"><Words text={title} /></h1>
+        <p className="mt-3 max-w-xl text-lg text-ink">{text}</p>
+      </div>
+    </section>
+  );
+
   return (
     <>
       <p className="bg-ink px-4 py-2 text-center text-sm text-white">Sample website. All properties, prices and the address are made up.</p>
 
       <header className="sticky top-0 z-20 border-b border-line bg-page/90 backdrop-blur">
         <div className="wrap flex items-center justify-between gap-3 py-3">
-        <a href="#top" className="flex items-center gap-2 font-display text-2xl font-semibold text-forest"><House aria-hidden />{PLACE.name}</a>
-        <a className="btn" href="#listings">See properties</a>
+          <a href={href("")} className="flex items-center gap-2 font-display text-2xl font-semibold text-forest"><House aria-hidden />{PLACE.name}</a>
+          <nav aria-label="Pages" className="hidden gap-6 font-bold md:flex">
+            {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
+          </nav>
+          <a className="btn" href={href("properties/")}>See properties</a>
         </div>
       </header>
 
-      <section id="top" className="hero-photo flex min-h-[72svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_25%,color-mix(in_oklab,var(--color-page)_70%,transparent)_65%,transparent)]">
+      <main>
+        {page === "home" && (
+          <>
+      <section className="hero-photo flex min-h-[72svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_25%,color-mix(in_oklab,var(--color-page)_70%,transparent)_65%,transparent)]">
         <img src={photo("hero")} alt="" fetchPriority="high" />
         {show3D && <Suspense fallback={null}><Hero3D /></Suspense>}
         <div className="wrap relative">
@@ -57,31 +79,72 @@ export default function App() {
         <h1 className="mt-4 max-w-3xl font-display text-5xl font-semibold leading-tight text-balance md:text-7xl"><Words text="Find a home you can walk into." /></h1>
         <p className="mt-5 max-w-xl text-lg text-ink">Filter by budget and bedrooms, then ask for a site visit on WhatsApp.</p>
 
-        <div className="mt-8 grid max-w-2xl gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:grid-cols-3">
+        <form method="get" action={href("properties/")} className="mt-8 grid max-w-3xl gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:grid-cols-4 sm:items-end">
           <label className="label">I want to
-            <select className="field" value={deal} onChange={(e) => { setDeal(e.target.value as "buy" | "rent"); setMax(0); }}>
+            <select className="field" name="deal" value={deal} onChange={(e) => { setDeal(e.target.value as "buy" | "rent"); setMax(0); }}>
               <option value="buy">Buy</option><option value="rent">Rent</option>
             </select>
           </label>
           <label className="label">Bedrooms
-            <select className="field" value={beds} onChange={(e) => setBeds(Number(e.target.value))}>
+            <select className="field" name="beds" value={beds} onChange={(e) => setBeds(Number(e.target.value))}>
               <option value={0}>Any</option><option value={1}>1 BHK</option><option value={2}>2 BHK</option><option value={3}>3 BHK or more</option>
             </select>
           </label>
           <label className="label">Budget
-            <select className="field" value={max} onChange={(e) => setMax(Number(e.target.value))}>
+            <select className="field" name="max" value={max} onChange={(e) => setMax(Number(e.target.value))}>
               <option value={0}>Any</option>
               {budgets[deal].map((b) => <option key={b} value={b}>Up to {money(b)}</option>)}
             </select>
           </label>
-        </div>
+          <button className="btn btn-solid" type="submit">Search</button>
+        </form>
         </div>
       </section>
 
       <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
 
-      <main>
-        <section id="listings" className="wrap py-12">
+            <section className="wrap py-14">
+              <h2 className="title" data-reveal>Where would you like to start?</h2>
+              <ul className="mt-6 grid gap-5 md:grid-cols-3">
+                {[["Buy a home", "Flats, houses and plots to buy.", "properties/?deal=buy"], ["Rent a home", "Monthly rentals for families and workers.", "properties/?deal=rent"], ["List your property", "Selling or renting out? Send us the details.", "contact/"]].map(([t, d, to]) => (
+                  <li key={t} data-reveal data-tilt className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+                    <h3 className="font-display text-2xl font-semibold text-forest">{t}</h3>
+                    <p className="mt-2 text-muted">{d}</p>
+                    <a className="btn btn-solid mt-4" href={href(to)}>Go</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+        <Steps title="From search to site visit" steps={[["Filter","Choose buy or rent, bedrooms and budget."],["Request a visit","Pick a property and a date and send on WhatsApp."],["See it in person","The dealer confirms the time and shows you the place."]]} />
+            <Band image="s1" title="Found one you like?"><a href={href("properties/")}>See properties</a></Band>
+          </>
+        )}
+
+        {page === "main" && (
+          <>
+            <Head title="Properties" text="Filter by budget and bedrooms, then ask for a site visit on WhatsApp." image="s2" />
+            <section className="wrap pt-10">
+              <div className="grid max-w-3xl gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:grid-cols-3">
+          <label className="label">I want to
+            <select className="field" name="deal" value={deal} onChange={(e) => { setDeal(e.target.value as "buy" | "rent"); setMax(0); }}>
+              <option value="buy">Buy</option><option value="rent">Rent</option>
+            </select>
+          </label>
+          <label className="label">Bedrooms
+            <select className="field" name="beds" value={beds} onChange={(e) => setBeds(Number(e.target.value))}>
+              <option value={0}>Any</option><option value={1}>1 BHK</option><option value={2}>2 BHK</option><option value={3}>3 BHK or more</option>
+            </select>
+          </label>
+          <label className="label">Budget
+            <select className="field" name="max" value={max} onChange={(e) => setMax(Number(e.target.value))}>
+              <option value={0}>Any</option>
+              {budgets[deal].map((b) => <option key={b} value={b}>Up to {money(b)}</option>)}
+            </select>
+          </label>
+              </div>
+            </section>
+        <section className="wrap py-12">
           <h2 className="title" data-reveal aria-live="polite">{found.length} {found.length === 1 ? "property" : "properties"} to {deal}</h2>
           {found.length === 0 && (
             <p className="mt-4 text-muted">Nothing matches. <button type="button" className="cursor-pointer font-bold text-forest underline" onClick={() => { setBeds(0); setMax(0); }}>Clear filters</button></p>
@@ -110,9 +173,48 @@ export default function App() {
             })}
           </div>
         </section>
-        <Steps title="From search to site visit" steps={[["Filter","Choose buy or rent, bedrooms and budget."],["Request a visit","Pick a property and a date and send on WhatsApp."],["See it in person","The dealer confirms the time and shows you the place."]]} />
+          </>
+        )}
+
+        {page === "about" && (
+          <>
+            <Head title="About us" text="Local dealers who answer when you call." image="s3" />
+            <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
+              <div data-reveal>
+                <h2 className="title">Homes for every budget</h2>
+                <p className="mt-4 text-lg text-muted">
+                  Aashiyana is a sample property dealer. Replace this with the owner's story: years in the city, areas covered and how the dealer works.
+                </p>
+                <p className="mt-3 text-lg text-muted">Everything on this page is placeholder text and stock photography.</p>
+              </div>
+              <Pic name="s4" alt="" className="zoom aspect-[4/3] rounded-2xl" />
+            </section>
         <Faq items={[["Are these real properties?","No. Every listing here is made up for this sample."],["Do I pay to request a visit?","No. This website takes no payment."],["Can I ask about a home loan or papers?","Yes. Ask the dealer on WhatsApp and check documents yourself before paying anyone."],["I want to sell or rent out my property.","Send the details on WhatsApp."]]} />
-        <Band image="s1" title="Found one you like?"><a href="#listings">See properties</a></Band>
+          </>
+        )}
+
+        {page === "contact" && (
+          <>
+            <Head title="Contact" text="Visit the office or ask on WhatsApp." image="s5" />
+            <section className="wrap grid gap-8 py-14 md:grid-cols-3">
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Hours</h2>
+                <p className="mt-2 text-lg">{PLACE.hoursText}</p>
+              </div>
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Office</h2>
+                <p className="mt-2 text-lg text-muted">{PLACE.address}</p>
+                <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
+              </div>
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Ask us</h2>
+                <p className="mt-2 text-lg text-muted">Buying, renting, or listing your own property.</p>
+                <a className="btn btn-solid mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+              </div>
+            </section>
+            <Band image="s1" title="Found one you like?"><a href={href("properties/")}>See properties</a></Band>
+          </>
+        )}
       </main>
 
       <dialog ref={dialog} aria-labelledby="visit-title" className="m-auto w-[min(26rem,calc(100%-2rem))] rounded-2xl bg-white p-6 text-ink backdrop:bg-ink/60">
@@ -128,16 +230,23 @@ export default function App() {
       </dialog>
 
       <footer className="bg-ink pb-24 pt-8 text-sm text-white/80 md:pb-8">
-        <div className="wrap flex flex-wrap justify-between gap-3">
-          <p><strong className="block text-white">{PLACE.name}</strong>{PLACE.address}<span className="block">{PLACE.hoursText}</span></p>
-          <p>Website by <a className="font-bold text-white underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
+        <div className="wrap grid gap-6 md:grid-cols-3">
+          <div>
+            <p className="font-display text-2xl font-semibold text-white">{PLACE.name}</p>
+            <p>{PLACE.tagline}</p>
+            <p className="mt-2">{PLACE.hoursText}</p>
+          </div>
+          <nav aria-label="Footer pages" className="flex flex-wrap gap-x-5 gap-y-1">
+            {NAV.map(([label, slug]) => <a key={label} href={href(slug)} className="hover:underline">{label}</a>)}
+          </nav>
+          <p className="md:text-right">Website by <a className="font-bold text-white underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
         </div>
       </footer>
 
       <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 flex gap-2 border-t border-line bg-white p-3 md:hidden">
         {PLACE.phone && <a className="btn flex-1" href={`tel:+91${PLACE.phone}`}><Phone size={18} aria-hidden />Call</a>}
         <a className="btn flex-1" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
-        <a className="btn btn-solid flex-1" href="#listings">Properties</a>
+        <a className="btn btn-solid flex-1" href={href("properties/")}>Properties</a>
       </nav>
     </>
   );

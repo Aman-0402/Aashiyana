@@ -37,3 +37,7 @@ body { background: var(--color-page); color: var(--color-ink); }
 
 :root { --accent: var(--color-forest); --on-accent: #fff; --surface: #fff; }
 section[id] { scroll-margin-top: 4.5rem; }
+
+.navlink { position: relative; padding: 0.25rem 0; }
+.navlink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; scale: 0 1; transition: scale 0.25s ease; }
+.navlink:hover::after, .navlink[aria-current="page"]::after { scale: 1 1; }
