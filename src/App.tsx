@@ -5,6 +5,8 @@ import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
+import { Marquee, Stats, useFlair } from "./flair";
+import { EmiCalculator, STATS, WORDS } from "./extras";
 import { wants3D } from "./wants3d";
 
 // Three.js is a separate file that only the visitors who get the 3D hero download.
@@ -21,6 +23,7 @@ const budgets = { buy: [2500000, 5000000, 10000000], rent: [8000, 12000, 20000] 
 
 export default function App() {
   useFx();
+  useFlair();
   const [show3D] = useState(wants3D);
   const [deal, setDeal] = useState<"buy" | "rent">(query.get("deal") === "rent" ? "rent" : "buy");
   const [beds, setBeds] = useState(Number(query.get("beds")) || 0);
@@ -117,6 +120,10 @@ export default function App() {
                 ))}
               </ul>
             </section>
+
+        <Stats items={STATS} />
+        <EmiCalculator />
+        <Marquee words={WORDS} />
 
         <Steps title="From search to site visit" steps={[["Filter","Choose buy or rent, bedrooms and budget."],["Request a visit","Pick a property and a date and send on WhatsApp."],["See it in person","The dealer confirms the time and shows you the place."]]} />
             <Band image="s1" title="Found one you like?"><a href={href("properties/")}>See properties</a></Band>
