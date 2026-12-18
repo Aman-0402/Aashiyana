@@ -60,6 +60,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - Section polish: sticky header, how-it-works steps, questions, closing photo band.
 
+- Fixed sideways scrolling on phones before reveal animations ran (`overflow-x: clip` on html and body).
+
 ## Still to do
 
 - Real business name, phone number, address and prices from the client (`src/site.ts`).
