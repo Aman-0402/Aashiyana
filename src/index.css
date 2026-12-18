@@ -1,15 +1,15 @@
 @import "tailwindcss";
 @import "./fx.css";
-@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/manrope";
 
 @theme {
   --font-sans: "Manrope Variable", system-ui, sans-serif;
-  --font-display: "Fraunces Variable", Georgia, serif;
-  --color-page: oklch(96.5% 0.015 85);
+  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --color-page: oklch(97.5% 0.01 150);
   --color-ink: oklch(26% 0.04 160);
   --color-muted: oklch(48% 0.035 160);
-  --color-line: oklch(87% 0.025 85);
+  --color-line: oklch(88% 0.015 150);
   --color-forest: oklch(34% 0.07 160);
   --color-clay: oklch(56% 0.13 45);
 }
@@ -39,8 +39,8 @@ body { background: var(--color-page); color: var(--color-ink); }
 section[id] { scroll-margin-top: 4.5rem; }
 
 .navlink { position: relative; padding: 0.25rem 0; }
-.navlink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; scale: 0 1; transition: scale 0.25s ease; }
-.navlink:hover::after, .navlink[aria-current="page"]::after { scale: 1 1; }
+.navlink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; clip-path: inset(0 100% 0 0); transition: clip-path 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
+.navlink:hover::after, .navlink[aria-current="page"]::after { clip-path: inset(0); }
 
 /* tap-size: links in the header, footer and text need a finger-sized target on phones. */
 @media (max-width: 47.99rem) {
