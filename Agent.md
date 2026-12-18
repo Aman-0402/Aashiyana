@@ -69,6 +69,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-18: added README.md (what the site is, live link, pages).
 - First version of the real estate demo: features above, tests, GitHub Pages deploy.
 - Added a Content Security Policy to the built page.
 - Redesign: width up to 1550px, photo hero, CC0 stock photos, animated placeholders, scroll reveal,
