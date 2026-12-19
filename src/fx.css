@@ -122,8 +122,8 @@ html.lenis { scroll-behavior: auto; }
 
 .marquee { overflow: hidden; padding-block: 1.5rem; }
 .marquee-track { display: flex; width: max-content; gap: 2.5rem; font-size: clamp(3rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; text-transform: uppercase; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 2px color-mix(in oklab, var(--accent) 70%, transparent); animation: marq 38s linear infinite; }
-.marquee-track.rev { animation-direction: reverse; -webkit-text-stroke-color: color-mix(in oklab, var(--color-ink) 60%, transparent); color: transparent; margin-top: 0.25rem; }
+  color: var(--color-page); -webkit-text-stroke: 4px color-mix(in oklab, var(--accent) 70%, var(--color-page)); paint-order: stroke fill; animation: marq 38s linear infinite; }
+.marquee-track.rev { animation-direction: reverse; -webkit-text-stroke-color: color-mix(in oklab, var(--color-ink) 60%, var(--color-page)); margin-top: 0.25rem; }
 .marquee-track span { display: flex; align-items: center; gap: 2.5rem; }
 .marquee-track i { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--accent); }
 @keyframes marq { to { transform: translateX(-25%); } }

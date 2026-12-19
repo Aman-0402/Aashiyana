@@ -103,6 +103,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 After adding or changing a listing: run `npm run dev`, call `(await import("/src/stills.ts")).shoot()` in the browser
 console and save the pictures to `public/photos/`.
+- 2026-12-20: Polish: outline words in the moving band are clean now (no stray lines inside letters).
 
 ## Still to do
 
