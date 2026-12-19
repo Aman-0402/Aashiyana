@@ -11,12 +11,12 @@ A frontend-only sample website for real estate agents, shown to business owners 
 
 | Page | URL | What it holds |
 |---|---|---|
-| Home | `/` | Hero with a 3D scene, stats strip, the signature tool, marquee, steps, FAQ |
-| Properties | `/properties/` | Main page: the full offer and the booking or order form |
+| Home | `/` | A 3D town of every listing, search, loan calculator, ordering steps |
+| Properties | `/properties/` | Filters, listings, a 3D walk-through of each home and the visit request |
 | About | `/about/` | Story and team |
 | Gallery | `/gallery/` | Photo grid |
 | Contact | `/contact/` | Address, hours, WhatsApp |
 
 
-**Try it:** the interactive tool on the Home page (see the live site).
+**Try it:** click a building in the town on the Home page, then "Walk inside".
 

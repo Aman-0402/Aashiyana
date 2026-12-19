@@ -1,31 +1,31 @@
-import { lazy, Suspense, useRef, useState, type FormEvent } from "react";
-import { BedDouble, Building2, House, LandPlot, MapPin, MessageCircle, Phone, Ruler, X } from "lucide-react";
-import { money, search, visitMessage, whatsappUrl } from "./logic.js";
+import { useRef, useState, type FormEvent } from "react";
+import { BedDouble, Box, Clock, House, MapPin, MessageCircle, Phone, Ruler, X } from "lucide-react";
+import { emi, money, search, visitMessage, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { EmiCalculator, STATS, WORDS } from "./extras";
-import { wants3D } from "./wants3d";
-
-// Three.js is a separate file that only the visitors who get the 3D hero download.
-const Hero3D = lazy(() => import("./Hero3D"));
+import { can3D } from "./wants3d";
+import { Town } from "./Town";
+import { Tour } from "./Tour";
 
 type Listing = (typeof PLACE.listings)[number];
+type Deal = "all" | "buy" | "rent";
 
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question.`);
 const NAV = [["Home", ""], ["Properties", "properties/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
 const current = { home: "", main: "properties/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const query = new URLSearchParams(location.search);
-const budgets = { buy: [2500000, 5000000, 10000000], rent: [8000, 12000, 20000] };
+const budgets = { all: [], buy: [2500000, 5000000, 10000000], rent: [8000, 12000, 20000] };
 
 export default function App() {
   useFx();
   useFlair();
-  const [show3D] = useState(wants3D);
-  const [deal, setDeal] = useState<"buy" | "rent">(query.get("deal") === "rent" ? "rent" : "buy");
+  const [touring, setTouring] = useState<Listing | null>(null);
+  const [deal, setDeal] = useState<Deal>((["buy", "rent"] as const).find((d) => d === query.get("deal")) ?? "all");
   const [beds, setBeds] = useState(Number(query.get("beds")) || 0);
   const [max, setMax] = useState(Number(query.get("max")) || 0);
   const [picked, setPicked] = useState<Listing | null>(null);
@@ -76,33 +76,37 @@ export default function App() {
       <main>
         {page === "home" && (
           <>
-      <section className="hero-photo flex min-h-[72svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_25%,color-mix(in_oklab,var(--color-page)_70%,transparent)_65%,transparent)]">
-        <img src={photo("hero")} alt="" fetchPriority="high" />
-        {show3D && <Suspense fallback={null}><Hero3D /></Suspense>}
-        <div className="wrap relative">
-        <p className="font-bold uppercase tracking-widest text-clay">{PLACE.tagline}</p>
-        <h1 className="mt-4 max-w-3xl font-display text-5xl font-semibold leading-tight text-balance md:text-7xl"><Words text="Find a home you can walk into." /></h1>
-        <p className="mt-5 max-w-xl text-lg text-ink">Filter by budget and bedrooms, then ask for a site visit on WhatsApp.</p>
+      <section className="town-hero">
+        <div className="wrap grid items-center gap-x-6 gap-y-4 py-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-rows-[auto_auto] lg:content-center lg:py-5">
+          <div className="lg:self-end">
+            <p className="font-bold uppercase tracking-widest text-clay">{PLACE.tagline}</p>
+            <h1 className="mt-4 font-display text-5xl font-semibold leading-tight text-balance xl:text-6xl"><Words text="Find a home you can walk into." /></h1>
+            <p className="mt-4 max-w-xl text-lg text-ink">Pick from the town, walk through the rooms in 3D and ask for a site visit on WhatsApp.</p>
+          </div>
 
-        <form method="get" action={href("properties/")} className="mt-8 grid max-w-3xl gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:grid-cols-4 sm:items-end">
-          <label className="label">I want to
-            <select className="field" name="deal" value={deal} onChange={(e) => { setDeal(e.target.value as "buy" | "rent"); setMax(0); }}>
-              <option value="buy">Buy</option><option value="rent">Rent</option>
-            </select>
-          </label>
-          <label className="label">Bedrooms
-            <select className="field" name="beds" value={beds} onChange={(e) => setBeds(Number(e.target.value))}>
-              <option value={0}>Any</option><option value={1}>1 BHK</option><option value={2}>2 BHK</option><option value={3}>3 BHK or more</option>
-            </select>
-          </label>
-          <label className="label">Budget
-            <select className="field" name="max" value={max} onChange={(e) => setMax(Number(e.target.value))}>
-              <option value={0}>Any</option>
-              {budgets[deal].map((b) => <option key={b} value={b}>Up to {money(b)}</option>)}
-            </select>
-          </label>
-          <button className="btn btn-solid" type="submit">Search</button>
-        </form>
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <Town found={found} onVisit={open} onTour={setTouring} />
+          </div>
+
+            <form method="get" action={href("properties/")} className="grid w-full lg:self-start max-w-xl gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:grid-cols-3 sm:items-end">
+              <label className="label">I want to
+                <select className="field" name="deal" value={deal} onChange={(e) => { setDeal(e.target.value as Deal); setMax(0); }}>
+                  <option value="all">Buy or rent</option><option value="buy">Buy</option><option value="rent">Rent</option>
+                </select>
+              </label>
+              <label className="label">Bedrooms
+                <select className="field" name="beds" value={beds} onChange={(e) => setBeds(Number(e.target.value))}>
+                  <option value={0}>Any</option><option value={1}>1 BHK</option><option value={2}>2 BHK</option><option value={3}>3 BHK or more</option>
+                </select>
+              </label>
+              <label className="label">Budget
+                <select className="field" name="max" value={max} disabled={deal === "all"} onChange={(e) => setMax(Number(e.target.value))}>
+                  <option value={0}>Any</option>
+                  {budgets[deal].map((b) => <option key={b} value={b}>Up to {money(b)}</option>)}
+                </select>
+              </label>
+              <button className="btn btn-solid sm:col-span-3" type="submit">{found.length === 1 ? "See the 1 match" : `See all ${found.length} matches`}</button>
+            </form>
         </div>
       </section>
 
@@ -136,8 +140,8 @@ export default function App() {
             <section className="wrap pt-10">
               <div className="grid max-w-3xl gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:grid-cols-3">
           <label className="label">I want to
-            <select className="field" name="deal" value={deal} onChange={(e) => { setDeal(e.target.value as "buy" | "rent"); setMax(0); }}>
-              <option value="buy">Buy</option><option value="rent">Rent</option>
+            <select className="field" name="deal" value={deal} onChange={(e) => { setDeal(e.target.value as Deal); setMax(0); }}>
+              <option value="all">Buy or rent</option><option value="buy">Buy</option><option value="rent">Rent</option>
             </select>
           </label>
           <label className="label">Bedrooms
@@ -146,7 +150,7 @@ export default function App() {
             </select>
           </label>
           <label className="label">Budget
-            <select className="field" name="max" value={max} onChange={(e) => setMax(Number(e.target.value))}>
+            <select className="field" name="max" value={max} disabled={deal === "all"} onChange={(e) => setMax(Number(e.target.value))}>
               <option value={0}>Any</option>
               {budgets[deal].map((b) => <option key={b} value={b}>Up to {money(b)}</option>)}
             </select>
@@ -154,32 +158,32 @@ export default function App() {
               </div>
             </section>
         <section className="wrap py-12">
-          <h2 className="title" data-reveal aria-live="polite">{found.length} {found.length === 1 ? "property" : "properties"} to {deal}</h2>
+          <h2 className="title" data-reveal aria-live="polite">{found.length} {found.length === 1 ? "property" : "properties"} to {deal === "all" ? "buy or rent" : deal}</h2>
+          <p className="mt-2 text-muted">Hover a picture to see it from above. Loan estimates assume 80% borrowed at 8.5% for 20 years; the bank decides the real figure.</p>
           {found.length === 0 && (
             <p className="mt-4 text-muted">Nothing matches. <button type="button" className="cursor-pointer font-bold text-forest underline" onClick={() => { setBeds(0); setMax(0); }}>Clear filters</button></p>
           )}
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {found.map((l) => {
-              const Icon = l.beds === 0 ? LandPlot : l.title.includes("house") ? House : Building2;
-              return (
-                <article key={l.id} data-reveal data-tilt className="overflow-hidden rounded-2xl border border-line bg-white">
-                  <div className="ph zoom grid aspect-[16/9] place-items-center text-white/90 [--ph-a:var(--color-forest)] [--ph-b:var(--color-clay)]">
-                    <Icon size={64} strokeWidth={1.2} aria-hidden />
-                    {l.photo && <img className="absolute inset-0" src={photo(l.photo)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />}
-                  </div>
-                  <div className="grid gap-2 p-5">
-                    <p className="font-display text-2xl font-semibold text-forest">{money(l.price)}{l.deal === "rent" && <span className="text-base"> per month</span>}</p>
-                    <h3 className="text-lg font-bold">{l.title}</h3>
-                    <p className="flex items-center gap-2 text-muted"><MapPin size={16} aria-hidden />{l.area}</p>
-                    <p className="flex gap-4 text-sm text-muted">
-                      {l.beds > 0 && <span className="flex items-center gap-1"><BedDouble size={16} aria-hidden />{l.beds} bed</span>}
-                      <span className="flex items-center gap-1"><Ruler size={16} aria-hidden />{l.sqft} sq ft</span>
-                    </p>
-                    <button type="button" className="btn btn-solid mt-2" onClick={() => open(l)}>Request site visit</button>
-                  </div>
-                </article>
-              );
-            })}
+            {found.map((l) => (
+              <article key={l.id} data-reveal data-tilt className="overflow-hidden rounded-2xl border border-line bg-white">
+                <div className="pics">
+                  <img src={photo(`look-${l.id}`)} alt={`Drawing of the ${l.title} in ${l.area}`} width={800} height={600} loading="lazy" decoding="async" />
+                  <img className="plan" src={photo(`plan-${l.id}`)} alt="" width={800} height={600} loading="lazy" decoding="async" />
+                  {can3D() && <button type="button" className="pics-open" aria-label={`${l.beds ? "Walk inside" : "See the plot"}: ${l.title}, ${l.area}`} onClick={() => setTouring(l)}><Box size={16} aria-hidden />{l.beds ? "Walk inside" : "See the plot"}</button>}
+                </div>
+                <div className="grid gap-2 p-5">
+                  <p className="font-display text-2xl font-semibold text-forest">{money(l.price)}{l.deal === "rent" && <span className="text-base"> per month</span>}</p>
+                  <h3 className="text-lg font-bold">{l.title}</h3>
+                  <p className="flex items-center gap-2 text-muted"><MapPin size={16} aria-hidden />{l.area}</p>
+                  <p className="flex gap-4 text-sm text-muted">
+                    {l.beds > 0 && <span className="flex items-center gap-1"><BedDouble size={16} aria-hidden />{l.beds} bed</span>}
+                    <span className="flex items-center gap-1"><Ruler size={16} aria-hidden />{l.sqft} sq ft</span>
+                  </p>
+                  {l.deal === "buy" && <p className="text-sm font-bold text-clay">About Rs {Math.round(emi(l.price * 0.8)).toLocaleString("en-IN")} a month on a loan</p>}
+                  <button type="button" className="btn btn-solid mt-2" onClick={() => open(l)}>Request site visit</button>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
           </>
@@ -195,36 +199,52 @@ export default function App() {
               </div>
               <Pic name="s4" alt="" className="zoom aspect-[4/3] rounded-2xl" />
             </section>
-        <Faq items={[["Are the listings up to date?","Details are shared by the dealer on WhatsApp. Always visit and check the papers before paying."],["Do I pay to request a visit?","No. This website takes no payment."],["Can I ask about a home loan or papers?","Yes. Ask the dealer on WhatsApp and check documents yourself before paying anyone."],["I want to sell or rent out my property.","Send the details on WhatsApp."]]} />
+            <Stats items={STATS} />
+            <Marquee words={WORDS} />
+            <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
+              <img className="rounded-2xl border border-line" src={photo("plan-a3")} alt="Drawing of a home seen from above" width={800} height={600} loading="lazy" data-reveal="left" />
+              <div data-reveal>
+                <h2 className="title">See the space before you travel</h2>
+                <p className="mt-4 text-lg text-muted">Each home has a 3D walk-through drawn from its bedrooms and size, so you know what to expect before you book a visit. It is a drawing, not the real floor plan.</p>
+                <a className="btn btn-solid mt-6" href={href("properties/")}>Walk through a home</a>
+              </div>
+            </section>
+        <Faq items={[["Are the listings up to date?","Details are shared by the dealer on WhatsApp. Always visit and check the papers before paying."],["Do I pay to request a visit?","No. This website takes no payment."],["Can I ask about a home loan or papers?","Yes. Ask the dealer on WhatsApp and check documents yourself before paying anyone."],["I want to sell or rent out my property.","Send the details on WhatsApp."],["Is the 3D view the real home?","No. It is a drawing made from the bedrooms and size, to give a feel for the space. See the real place on a visit."]]} />
+            <Band image="s1" title="Found one you like?"><a href={href("properties/")}>See properties</a></Band>
           </>
         )}
 
         {page === "gallery" && (
           <>
-            <Head title="Gallery" text="A look around." image="s6" />
-            <Gallery names={["hero","a1","a2","a3","a6","s1","s2","s3","s4","s5","s6"]} />
+            <Head title="Gallery" text="Homes, plans and places." image="s6" />
+            <Gallery names={["hero", "look-a1", "look-a2", "a1", "plan-a3", "look-a3", "a2", "look-a5", "s1", "plan-a2", "a3", "look-a6", "s2", "look-a7", "a6", "plan-a4", "s3", "look-a4", "s4", "s5", "s6"]} />
+            <Band image="s1" title="Found one you like?"><a href={href("properties/")}>See properties</a></Band>
           </>
         )}
 
         {page === "contact" && (
           <>
             <Head title="Contact" text="Visit the office or ask on WhatsApp." image="s5" />
-            <section className="wrap grid gap-8 py-14 md:grid-cols-3">
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Hours</h2>
-                <p className="mt-2 text-lg">{PLACE.hoursText}</p>
+            <section className="wrap grid gap-5 py-14 md:grid-cols-3">
+              <div data-reveal data-tilt className="visit-card">
+                <Clock aria-hidden />
+                <h2>Hours</h2>
+                <p>{PLACE.hoursText}</p>
               </div>
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Office</h2>
-                <p className="mt-2 text-lg text-muted">{PLACE.address}</p>
-                <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
+              <div data-reveal data-tilt className="visit-card">
+                <MapPin aria-hidden />
+                <h2>Office</h2>
+                <p>{PLACE.address}</p>
+                <a className="btn" href={directions} target="_blank" rel="noreferrer">Open in Google Maps</a>
               </div>
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Ask us</h2>
-                <p className="mt-2 text-lg text-muted">Buying, renting, or listing your own property.</p>
-                <a className="btn btn-solid mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+              <div data-reveal data-tilt className="visit-card">
+                <MessageCircle aria-hidden />
+                <h2>Ask us</h2>
+                <p>Buying, renting, or listing your own property.</p>
+                <a className="btn btn-solid" href={hello} target="_blank" rel="noreferrer">WhatsApp</a>
               </div>
             </section>
+            <Steps title="From search to site visit" steps={[["Filter","Choose buy or rent, bedrooms and budget."],["Request a visit","Pick a property and a date and send on WhatsApp."],["See it in person","The dealer confirms the time and shows you the place."]]} />
             <Band image="s1" title="Found one you like?"><a href={href("properties/")}>See properties</a></Band>
           </>
         )}
@@ -241,6 +261,8 @@ export default function App() {
           <button className="btn btn-solid" type="submit"><MessageCircle size={18} aria-hidden />Send on WhatsApp</button>
         </form>
       </dialog>
+
+      {touring && <Tour listing={touring} onVisit={() => open(touring)} onClose={() => setTouring(null)} />}
 
       <footer className="bg-ink pb-24 pt-8 text-sm text-white/80 md:pb-8">
         <div className="wrap grid gap-6 md:grid-cols-3">

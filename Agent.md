@@ -20,7 +20,7 @@ English. No backend.
 
 - Live: https://aman-0402.github.io/Aashiyana/
 - Code: https://github.com/Aman-0402/Aashiyana
-- Stack: React 19, TypeScript, Vite 8, Tailwind CSS 4, lucide-react, Lenis (smooth scroll).
+- Stack: React 19, TypeScript, Vite 8, Tailwind CSS 4, lucide-react, Lenis (smooth scroll), three.js (3D views, loaded on demand).
 
 ## Pages
 
@@ -28,16 +28,20 @@ Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.
 
 | URL | Page | Holds |
 |---|---|---|
-| `/` | Home | Hero with 3D object, photo strip, highlights, steps, closing band |
+| `/` | Home | 3D town of all listings with search, photo strip, choices, numbers, loan calculator, steps |
 | `/properties/` | Main | Filters, listings and the site visit dialog |
-| `/about/` | About | Story, photo, FAQ |
+| `/about/` | About | Story, numbers, walk-through note, FAQ |
+| `/gallery/` | Gallery | Drawings of the homes and stock photos |
 | `/contact/` | Contact | Hours, address, map link, WhatsApp |
 
 To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in `vite.config.ts`, add it to `NAV` and `App`.
 
 ## What the site has
 
-- Buy or rent, bedroom and budget filters
+- 3D town on wide screens: each listing is a building, filters fade the rest, day and evening light, price tags
+- 3D walk-through of every home on any screen (rooms drawn from bedrooms and size) and a view of the plot
+- 4.6 second intro once per visit, a house that builds itself (`?intro` replays, none with reduced motion)
+- Buy, rent or both, bedroom and budget filters, loan estimate on sale listings
 - Listing cards
 - Site visit dialog
 - Phone action bar
@@ -50,13 +54,18 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 | `src/App.tsx` | All four pages (home, properties, about, contact) plus the shared header, footer and phone bar. `page` decides which one renders. |
 | `src/nav.ts` | `page` (read from `data-page` on the html element) and `href()` for links that work under the base path |
 | `index.html`, `properties/index.html`, `about/index.html`, `contact/index.html` | One real HTML file per page, each with its own title and `data-page`. All load the same script. |
-| `src/logic.js` | listing search, lakh and crore format, visit message. Tested in `test/`. |
+| `src/logic.js` | listing search, lakh and crore format, loan payment, floor plan, visit message. Tested in `test/`. |
 | `src/fx.tsx` | Scroll reveal, card tilt, smooth scroll, headline words, photo strip, photo placeholder |
 | `src/fx.css` | Shared animations and reduced-motion switch-off |
 | `src/sections.tsx` | How-it-works steps, questions and closing band |
-| `src/Hero3D.tsx`, `src/wants3d.ts` | 3D object in the hero, loaded on demand |
+| `src/Town.tsx`, `src/town3d.ts` | The first screen: the town and the card under it |
+| `src/buildings.ts` | One building per listing (colour by `id`, shape by bedrooms and title) |
+| `src/Tour.tsx`, `src/home3d.ts` | The walk-through dialog: rooms, furniture, camera stops |
+| `src/kit.ts`, `src/studio.ts`, `src/wants3d.ts` | 3D helpers, lights and clean-up, and who gets 3D |
+| `src/Loader.tsx`, `src/loader3d.ts` | The intro (drawn house on phones) |
+| `src/stills.ts` | Dev only: renders `look-<id>` and `plan-<id>` pictures from the models |
 | `src/index.css` | Theme colours, fonts, buttons |
-| `public/photos/` | a1, a2, a3, a6, hero, s1, s2, s3, s4, s5, s6 (webp) |
+| `public/photos/` | a1, a2, a3, a6, hero, s1 to s6 (stock photos), look-<id> and plan-<id> (rendered) |
 | `PHOTOS.md` | Source and licence of every photo |
 | `vite.config.ts` | Base path `/Aashiyana/` and the Content Security Policy added at build |
 | `.github/workflows/pages.yml` | Test, type check, build and deploy on every push |
@@ -88,8 +97,15 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - Design polish from the design-taste checklist: balanced headings, no scale-from-zero animations, no repeating stripe gradients, a quicker ease-out on scroll reveals, pressed and invalid-field states, and the counted numbers redone as a left-aligned strip in the text colour (they were accent-coloured and unreadable on pale pages for the yellow and lime themes). Swapped the heading font from Fraunces to Plus Jakarta Sans and the page tint from cream to a faint green.
 
+- 2026-12-20: 3D town hero, 3D walk-through for every listing, house-building intro, rendered listing pictures, loan estimate
+  on cards, "buy or rent" shows all homes, new About and Contact sections. Cursor glow removed; hidden second word band and
+  cut-off headings fixed. axe: no violations; no sideways scroll from 320px to 2560px.
+
+After adding or changing a listing: run `npm run dev`, call `(await import("/src/stills.ts")).shoot()` in the browser
+console and save the pictures to `public/photos/`.
+
 ## Still to do
 
 - Real business name, phone number, address and prices from the client (`src/site.ts`).
-- The owner's own photos in place of the stock ones.
-- Accessibility audit, speed budget and uptime monitoring have not been done.
+- The owner's own photos in place of the stock ones. Real floor plans, if the client has them, in place of the drawn ones.
+- Speed budget and uptime monitoring are not set up; not yet tried with a screen reader.

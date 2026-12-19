@@ -53,3 +53,72 @@ section[id] { scroll-margin-top: 4.5rem; }
 @media (max-width: 47.99rem) {
   header nav[aria-label="Pages (phone)"] { mask-image: linear-gradient(90deg, #000 90%, transparent); scrollbar-width: none; }
 }
+
+/* First screen: the town under an open sky. */
+.town-hero { position: relative; overflow: clip; background: linear-gradient(180deg, oklch(91% 0.045 230), oklch(96.5% 0.02 160) 75%, var(--color-page)); }
+.town { display: grid; gap: 0.5rem; min-width: 0; }
+.town-view { position: relative; }
+.town-stage { height: 26rem; touch-action: pan-y; border-radius: 1.5rem; transition: background 1.2s ease; }
+.town-stage canvas { display: block; width: 100%; height: 100%; animation: rise 0.8s ease both; }
+@media (min-width: 1024px) { .town-stage { height: clamp(21rem, calc(100svh - 17rem), 42rem); } }
+.town.evening .town-stage { background: radial-gradient(90% 80% at 50% 30%, oklch(42% 0.09 285), oklch(22% 0.06 270)); }
+.town-flat { width: 100%; height: auto; border-radius: 1.25rem; border: 1px solid var(--color-line); animation: rise 0.5s ease both; }
+.town-time { position: absolute; top: 0.5rem; right: 0.5rem; display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.4rem; border-radius: 99px; background: white; padding-inline: 1rem; font-weight: 800; color: var(--color-forest); box-shadow: 0 2px 10px rgb(0 0 0 / 0.14); cursor: pointer; }
+.town-hint { position: absolute; left: 0.75rem; top: 0.9rem; border-radius: 99px; background: rgb(255 255 255 / 0.88); padding: 0.2rem 0.75rem; font-size: 0.8rem; font-weight: 700; pointer-events: none; }
+.town-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; border: 1px solid var(--color-line); border-radius: 1.25rem; background: white; padding: 0.75rem; box-shadow: 0 10px 30px rgb(20 60 40 / 0.1); }
+.town-info { flex: 1; min-width: 11rem; animation: rise 0.4s ease both; }
+.town-price { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--color-forest); line-height: 1.2; }
+.town-price small { font-size: 0.9rem; }
+.town-meta { display: flex; flex-wrap: wrap; column-gap: 0.9rem; font-size: 0.85rem; color: var(--color-muted); }
+.town-meta span { display: inline-flex; align-items: center; gap: 0.25rem; }
+.town-emi { font-size: 0.85rem; font-weight: 700; color: var(--color-clay); }
+.town-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.town-arrow, .tour-round { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 99px; border: 1px solid var(--color-line); background: white; color: var(--color-forest); cursor: pointer; }
+.town-arrow:hover, .tour-round:hover { background: var(--color-page); }
+.tour-round:disabled { opacity: 0.4; cursor: default; }
+@media (max-width: 47.99rem) { .town-card { justify-content: center; text-align: center; } .town-info { order: -1; flex-basis: 100%; } .town-meta { justify-content: center; } .town-actions { flex: 1; } }
+
+/* Catalogue pictures: the outside, and the view from above on hover. */
+.pics { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #e4efe6; }
+.pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.45s ease, scale 0.6s ease; }
+.pics .plan { opacity: 0; }
+article:hover .pics .plan { opacity: 1; }
+article:hover .pics img { scale: 1.05; }
+.pics-open { position: absolute; right: 0.6rem; bottom: 0.6rem; display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.35rem; border-radius: 99px; background: var(--color-forest); color: white; padding-inline: 0.9rem; font-size: 0.85rem; font-weight: 800; cursor: pointer; box-shadow: 0 2px 10px rgb(0 0 0 / 0.25); }
+
+/* Walk-through. */
+html.looking, html.looking body { overflow: hidden; }
+.tour { margin: auto; width: min(76rem, calc(100vw - 1rem)); max-width: none; max-height: calc(100svh - 1rem); overflow: auto; border: 0; border-radius: 1.25rem; padding: 0; background: var(--color-page); color: var(--color-ink); }
+.tour::backdrop { background: oklch(15% 0.03 165 / 0.82); }
+.tour[open] { animation: rise 0.35s ease; }
+.tour-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; }
+.tour-head > div { flex: 1 1 14rem; }
+.tour-stage { position: relative; height: min(62svh, 40rem); background: linear-gradient(180deg, oklch(90% 0.05 230), oklch(95% 0.02 150)); }
+.tour-stage canvas { display: block; width: 100%; height: 100%; }
+.tour-wait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.tour-note { position: absolute; left: 0.75rem; top: 0.75rem; max-width: calc(100% - 4.5rem); border-radius: 99px; background: rgb(255 255 255 / 0.9); padding: 0.2rem 0.8rem; font-size: 0.85rem; font-weight: 700; pointer-events: none; }
+.tour-side { position: absolute; right: 0.6rem; top: 0.6rem; display: grid; gap: 0.4rem; }
+.tour-foot { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; }
+.tour-rooms { display: flex; flex: 1; min-width: 0; gap: 0.4rem; overflow-x: auto; padding: 0.25rem; scrollbar-width: thin; }
+.tour-rooms .chip { flex: none; gap: 0.35rem; white-space: nowrap; }
+
+.visit-card { display: grid; justify-items: start; align-content: start; gap: 0.75rem; border: 1px solid var(--color-line); border-top: 3px solid var(--color-forest); border-radius: 1rem; background: white; padding: 1.5rem; }
+.visit-card > svg { color: var(--color-clay); width: 2rem; height: 2rem; }
+.visit-card h2 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+.visit-card p { font-size: 1.1rem; color: var(--color-muted); }
+
+/* Intro. */
+html.intro, html.intro body { overflow: hidden; }
+.intro-screen { background: linear-gradient(180deg, oklch(38% 0.07 250), oklch(24% 0.05 220) 55%, oklch(20% 0.05 165)); }
+.intro-screen.go { animation: intro-out 0.5s ease 4.1s forwards; }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+.intro-name { text-shadow: 0 4px 28px rgb(0 0 0 / 0.75); animation: intro-up 0.7s cubic-bezier(0.23, 1, 0.32, 1) 2.7s both; }
+.intro-tag { color: oklch(85% 0.11 70); animation: intro-up 0.7s ease 3.1s both; }
+@keyframes intro-up { from { opacity: 0; translate: 0 0.75rem; } }
+.intro-house { width: min(78vw, 19rem); margin-bottom: 6rem; }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.7s ease forwards; }
+.d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.55s; } .d3 { animation-delay: 1.05s; } .d4 { animation-delay: 1.55s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.fill { opacity: 0; animation: fill-in 0.45s ease forwards; }
+.f1 { animation-delay: 2s; } .f2 { animation-delay: 2.2s; } .f3 { animation-delay: 2.4s; } .f4 { animation-delay: 2.7s; }
+@keyframes fill-in { to { opacity: 1; } }

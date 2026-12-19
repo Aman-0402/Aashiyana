@@ -1,9 +1,6 @@
-/** Whether this visitor should get the 3D dumbbell: a roomy screen, WebGL, and no reduced-motion setting. */
-export function wants3D() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(min-width: 760px)").matches) return false;
-  try {
-    return !!document.createElement("canvas").getContext("webgl2");
-  } catch {
-    return false;
-  }
-}
+/** Whether the browser can draw the 3D views at all. It does not open a test context, which costs a quarter of a second. */
+export const can3D = () => typeof WebGL2RenderingContext !== "undefined";
+
+/** Whether this visitor gets the 3D town without asking: a roomy screen, WebGL 2 and no reduced-motion setting. */
+export const wants3D = () =>
+  can3D() && matchMedia("(min-width: 760px)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
