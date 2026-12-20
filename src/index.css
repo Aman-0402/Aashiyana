@@ -122,3 +122,11 @@ html.intro, html.intro body { overflow: hidden; }
 .fill { opacity: 0; animation: fill-in 0.45s ease forwards; }
 .f1 { animation-delay: 2s; } .f2 { animation-delay: 2.2s; } .f3 { animation-delay: 2.4s; } .f4 { animation-delay: 2.7s; }
 @keyframes fill-in { to { opacity: 1; } }
+
+/* Bottom bar on phones: Call is an icon (screen readers still hear "Call") and the main action takes the room
+   left. On the narrowest phones WhatsApp is an icon too. */
+nav[aria-label="Quick actions"] > .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.75rem; white-space: nowrap; }
+nav[aria-label="Quick actions"] > a[href^="tel:"] { flex: 0 0 3.25rem; gap: 0; font-size: 0; }
+@media (max-width: 22.49rem) {
+  nav[aria-label="Quick actions"] > a[href*="wa.me"] { flex: 0 0 3.25rem; gap: 0; font-size: 0; }
+}

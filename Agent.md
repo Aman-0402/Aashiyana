@@ -104,6 +104,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 After adding or changing a listing: run `npm run dev`, call `(await import("/src/stills.ts")).shoot()` in the browser
 console and save the pictures to `public/photos/`.
 - 2026-12-20: Polish: outline words in the moving band are clean now (no stray lines inside letters).
+- 2026-12-20: `PLACE.phone` in `src/site.ts` is now the owner's own number (their decision), so WhatsApp messages
+  and the Call buttons reach them while this is a demo. Put the client's number there for a real business.
 
 ## Still to do
 
