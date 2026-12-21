@@ -30,6 +30,8 @@ export function makeStudio(host: HTMLElement, { fov = 30, shadows = true, preser
   renderer.shadowMap.type = PCFShadowMap;
   const canvas = renderer.domElement;
   host.appendChild(canvas);
+  // Without this the canvas shows at its buffer size: far too big on Retina and other high-density screens.
+  canvas.style.width = canvas.style.height = "100%";
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
