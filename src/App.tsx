@@ -5,6 +5,7 @@ import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
+import { PhoneMenu } from "./PhoneMenu";
 import { Marquee, Stats, useFlair } from "./flair";
 import { EmiCalculator, STATS, WORDS } from "./extras";
 import { can3D } from "./wants3d";
@@ -48,7 +49,7 @@ export default function App() {
 
 
   const Head = ({ title, text, image }: { title: string; text: string; image: string }) => (
-    <section className="hero-photo flex min-h-[34svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_25%,color-mix(in_oklab,var(--color-page)_72%,transparent)_65%,transparent)]">
+    <section className="hero-photo flex min-h-[34svh] items-center py-12 [--shade:linear-gradient(90deg,var(--color-page)_25%,color-mix(in_oklab,var(--color-page)_72%,transparent)_65%,transparent)] max-md:[--shade:linear-gradient(90deg,var(--color-page)_55%,color-mix(in_oklab,var(--color-page)_86%,transparent))]">
       <img src={photo(image)} alt="" fetchPriority="high" />
       <div className="wrap relative">
         <h1 className="font-display text-5xl font-semibold leading-tight text-balance md:text-7xl"><Words text={title} /></h1>
@@ -66,11 +67,11 @@ export default function App() {
           <nav aria-label="Pages" className="hidden gap-6 font-bold md:flex">
             {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
           </nav>
-          <a className="btn" href={href("properties/")}>See properties</a>
+          <div className="flex items-center gap-2 max-md:ml-auto">
+            <a className="btn max-md:hidden" href={href("properties/")}>See properties</a>
+            <PhoneMenu />
+          </div>
         </div>
-        <nav aria-label="Pages (phone)" className="wrap flex gap-5 overflow-x-auto pb-2 text-sm font-bold whitespace-nowrap md:hidden">
-          {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
-        </nav>
       </header>
 
       <main>
@@ -159,7 +160,7 @@ export default function App() {
             </section>
         <section className="wrap py-12">
           <h2 className="title" data-reveal aria-live="polite">{found.length} {found.length === 1 ? "property" : "properties"} to {deal === "all" ? "buy or rent" : deal}</h2>
-          <p className="mt-2 text-muted">Hover a picture to see it from above. Loan estimates assume 80% borrowed at 8.5% for 20 years; the bank decides the real figure.</p>
+          <p className="mt-2 text-muted"><span className="[@media(hover:none)]:hidden">Hover a picture to see it from above. </span>Loan estimates assume 80% borrowed at 8.5% for 20 years; the bank decides the real figure.</p>
           {found.length === 0 && (
             <p className="mt-4 text-muted">Nothing matches. <button type="button" className="cursor-pointer font-bold text-forest underline" onClick={() => { setBeds(0); setMax(0); }}>Clear filters</button></p>
           )}

@@ -78,6 +78,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-21: Phone header. The row of page links that slid off the screen is gone. Below 768px one menu button opens a panel with every page, the opening hours, Call and WhatsApp (`src/PhoneMenu.tsx`, `src/menu.css`; page names, icons and hints are listed in `PhoneMenu.tsx`). Page headings have a stronger shade behind them on phones, and touch screens no longer read "Hover a picture".
 - 2026-12-18: added README.md (what the site is, live link, pages).
 - First version of the real estate demo: features above, tests, GitHub Pages deploy.
 - Added a Content Security Policy to the built page.
