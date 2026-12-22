@@ -1,0 +1,14 @@
+/* The opening (src/Loader.tsx), about 4.6 s: lines 0.2-2.2 s, paint 2.0-2.9, windows lit 2.2-3.6, name 3.0, fade at 4.1. */
+.intro-screen { display: grid; align-content: center; justify-items: center; gap: 0.25rem; padding: 2.5rem 1rem 2rem; background: linear-gradient(180deg, oklch(38% 0.07 250), oklch(24% 0.05 220) 55%, oklch(20% 0.05 165)); animation: op-out 0.5s ease 4.1s forwards; }
+.op-street { width: min(92vw, 34rem); height: auto; overflow: visible; animation: op-fade 0.4s ease both; }
+.op-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: op-line 0.8s ease forwards; }
+.op-d1 { animation-delay: 0.2s; } .op-d2 { animation-delay: 0.6s; } .op-d3 { animation-delay: 1.1s; } .op-d4 { animation-delay: 1.6s; }
+.op-fill { opacity: 0; animation: op-fade 0.5s ease forwards; }
+.op-f1 { animation-delay: 2s; } .op-f2 { animation-delay: 2.3s; } .op-f3 { animation-delay: 2.6s; }
+.op-win { opacity: 0; filter: drop-shadow(0 0 4px #ffc46b); animation: op-fade 0.3s ease calc(2.4s + var(--n) * 0.08s) forwards; }
+.op-name { margin: 1rem 0 0; font: 600 clamp(3.4rem, 14vw, 6.5rem)/1 var(--font-display); text-shadow: 0 4px 28px rgb(0 0 0 / 0.75); opacity: 0; animation: op-rise 0.7s cubic-bezier(0.23, 1, 0.32, 1) 3s forwards; }
+.op-tag { margin: 0.4rem 0 0; font-size: clamp(1.1rem, 4vw, 1.5rem); text-align: center; color: oklch(85% 0.11 70); opacity: 0; animation: op-rise 0.7s ease 3.4s forwards; }
+@keyframes op-out { to { opacity: 0; visibility: hidden; } }
+@keyframes op-fade { to { opacity: 1; } }
+@keyframes op-line { to { stroke-dashoffset: 0; } }
+@keyframes op-rise { from { opacity: 0; translate: 0 0.75rem; } to { opacity: 1; translate: 0 0; } }

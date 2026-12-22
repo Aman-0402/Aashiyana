@@ -1,17 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { PLACE } from "./site";
 
 const KEY = "aashiyana-intro";
-const SECONDS = 4.6;
 
-/** Phones get the flat drawing, so they never download Three.js. */
-const onPhone = () => !matchMedia("(min-width: 760px)").matches;
-
-/** Show the intro once per visit, and not with reduced motion. Wide screens also need WebGL2. `?intro` forces it. */
+/** Once per visit, and not with reduced motion. `?intro` forces it. Nothing to download: all of it is drawn. */
 function wantsIntro() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   try {
-    if (!onPhone() && typeof WebGL2RenderingContext === "undefined") return false;
     if (new URLSearchParams(location.search).has("intro")) return true;
     return !sessionStorage.getItem(KEY);
   } catch {
@@ -19,30 +14,9 @@ function wantsIntro() {
   }
 }
 
-/** A house drawn line by line, then coloured in. */
-function Flat() {
-  return (
-    <svg className="intro-house" viewBox="0 0 240 200">
-      <path className="fill f1" d="M40 90 H200 V182 H40 Z" fill="#f6ecd8" />
-      <path className="fill f2" d="M26 94 L120 26 L214 94 Z" fill="#c0673f" />
-      <path className="fill f3" d="M106 128 H136 V182 H106 Z" fill="#6b4226" />
-      <path className="fill f4" d="M58 112 H90 V140 H58 Z M152 112 H184 V140 H152 Z" fill="#ffc46b" />
-      <g fill="none" stroke="#f6ecd8" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-        <path className="draw d1" pathLength="1" d="M14 182 H226" />
-        <path className="draw d2" pathLength="1" d="M40 182 V90 M200 182 V90" />
-        <path className="draw d3" pathLength="1" d="M26 94 L120 26 L214 94" />
-        <path className="draw d4" pathLength="1" d="M106 182 V128 H136 V182 M58 112 H90 V140 H58 Z M152 112 H184 V140 H152 Z M74 112 V140 M168 112 V140" />
-      </g>
-    </svg>
-  );
-}
-
-/** A full-screen intro: a house builds itself, the name appears, and the page shows. */
+/** Opens the site as a street of homes goes up: a flat block, a house and a plot are drawn, painted, and their windows light one by one. About 4.6 s. */
 export default function Loader() {
   const [open, setOpen] = useState(wantsIntro);
-  const [flat] = useState(onPhone);
-  const [ready, setReady] = useState(false);
-  const host = useRef<HTMLDivElement>(null);
 
   const close = () => {
     try {
@@ -57,43 +31,46 @@ export default function Loader() {
     if (!open) return;
     const html = document.documentElement;
     html.classList.add("intro");
-    let gone = false;
-    let stop = () => {};
-    let timer = 0;
-    // The clock and the words start when there is something to see.
-    const run = () => {
-      setReady(true);
-      timer = window.setTimeout(close, SECONDS * 1000);
-    };
-    if (flat) run();
-    else
-      import("./loader3d")
-        .then(({ startLoader }) => {
-          if (gone || !host.current) return;
-          stop = startLoader(host.current);
-          run();
-        })
-        .catch(close);
-    return () => {
-      gone = true;
-      clearTimeout(timer);
-      stop();
-      html.classList.remove("intro");
-    };
+    return () => html.classList.remove("intro");
   }, [open]);
 
   if (!open) return null;
   return (
-    <div className={`intro-screen fixed inset-0 z-[100] text-white ${ready ? "go" : ""}`} role="status" aria-label={`Loading ${PLACE.name}`}>
-      <div ref={host} className={`absolute inset-0 grid place-items-center overflow-hidden ${flat ? "intro-flat" : ""}`} aria-hidden>
-        {flat && <Flat />}
-      </div>
-      {ready && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-[max(2rem,env(safe-area-inset-bottom))] px-4 text-center" aria-hidden>
-          <p className="intro-name font-display text-6xl font-bold text-white sm:text-8xl">{PLACE.name}</p>
-          <p className="intro-tag text-xl sm:text-2xl">Find a home you can walk into</p>
-        </div>
-      )}
+    <div className="intro-screen fixed inset-0 z-[100] text-white" role="status" aria-label={`Loading ${PLACE.name}`} onAnimationEnd={(e) => e.animationName === "op-out" && close()}>
+      <svg className="op-street" viewBox="0 0 360 200" aria-hidden>
+        <path className="op-fill op-f1" d="M30 60 H110 V182 H30 Z" fill="#e9dcc4" />
+        <path className="op-fill op-f1" d="M22 60 H118 V52 H22 Z" fill="#b8764f" />
+        <path className="op-fill op-f2" d="M140 112 H230 V182 H140 Z" fill="#f3e7cf" />
+        <path className="op-fill op-f2" d="M126 114 L185 64 L244 114 Z" fill="#c0673f" />
+        <path className="op-fill op-f3" d="M177 142 H193 V182 H177 Z" fill="#6b4226" />
+        <path className="op-fill op-f3" d="M262 150 H338 V182 H262 Z" fill="#c9b27c" />
+        <path className="op-fill op-f3" d="M290 114 H326 V136 H290 Z" fill="#2f7d5b" />
+        <g fill="none" stroke="#f6ecd8" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+          <path className="op-draw op-d1" pathLength="1" d="M8 182 H352" />
+          <path className="op-draw op-d2" pathLength="1" d="M30 182 V60 H110 V182 M22 60 H118 M22 52 H118 V60" />
+          <path className="op-draw op-d3" pathLength="1" d="M140 182 V112 H230 V182 M126 114 L185 64 L244 114 Z M177 182 V142 H193 V182" />
+          <path className="op-draw op-d4" pathLength="1" d="M262 182 V150 H338 V182 M276 182 V150 M300 182 V150 M320 182 V150 M308 150 V136 M290 114 H326 V136 H290 Z" />
+        </g>
+        <g fill="#ffc46b">
+          <rect className="op-win" style={{ "--n": 0 } as React.CSSProperties} x="42" y="74" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 1 } as React.CSSProperties} x="66" y="74" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 2 } as React.CSSProperties} x="90" y="74" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 3 } as React.CSSProperties} x="42" y="102" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 4 } as React.CSSProperties} x="66" y="102" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 5 } as React.CSSProperties} x="90" y="102" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 6 } as React.CSSProperties} x="42" y="130" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 7 } as React.CSSProperties} x="66" y="130" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 8 } as React.CSSProperties} x="90" y="130" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 9 } as React.CSSProperties} x="42" y="158" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 10 } as React.CSSProperties} x="66" y="158" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 11 } as React.CSSProperties} x="90" y="158" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 12 } as React.CSSProperties} x="152" y="128" width="14" height="16" rx="2" />
+          <rect className="op-win" style={{ "--n": 13 } as React.CSSProperties} x="200" y="128" width="14" height="16" rx="2" />
+          
+        </g>
+      </svg>
+      <p className="op-name" aria-hidden>{PLACE.name}</p>
+      <p className="op-tag" aria-hidden>Find a home you can walk into</p>
       <button type="button" onClick={close} className="btn absolute right-4 top-4 border-white text-white">Skip</button>
     </div>
   );

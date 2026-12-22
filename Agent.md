@@ -40,7 +40,7 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 
 - 3D town on wide screens: each listing is a building, filters fade the rest, day and evening light, price tags
 - 3D walk-through of every home on any screen (rooms drawn from bedrooms and size) and a view of the plot
-- 4.6 second intro once per visit, a house that builds itself (`?intro` replays, none with reduced motion)
+- 4.6 second opening once per visit, a street of homes that draws itself and lights up (`?intro` replays, none with reduced motion)
 - Buy, rent or both, bedroom and budget filters, loan estimate on sale listings
 - Listing cards
 - Site visit dialog
@@ -62,10 +62,11 @@ To add a page: copy a `<slug>/index.html`, set `data-page`, add it to `input` in
 | `src/buildings.ts` | One building per listing (colour by `id`, shape by bedrooms and title) |
 | `src/Tour.tsx`, `src/home3d.ts` | The walk-through dialog: rooms, furniture, camera stops |
 | `src/kit.ts`, `src/studio.ts`, `src/wants3d.ts` | 3D helpers, lights and clean-up, and who gets 3D |
-| `src/Loader.tsx`, `src/loader3d.ts` | The intro (drawn house on phones) |
+| `src/Loader.tsx`, `src/open.css` | The 4.6 s opening, drawn SVG and CSS (no WebGL, shows at once): a flat block, a house and a plot are drawn, painted, their windows light one by one, then the name. Once per visit; `?intro` replays it; skipped for reduced motion |
+| `src/real.tsx`, `src/real.css` | `Facts` strip under the photo strip and `Kinds`, a photo bento (apartments, houses, plots, older homes) on Home |
 | `src/stills.ts` | Dev only: renders `look-<id>` and `plan-<id>` pictures from the models |
 | `src/index.css` | Theme colours, fonts, buttons |
-| `public/photos/` | a1, a2, a3, a6, hero, s1 to s6 (stock photos), look-<id> and plan-<id> (rendered) |
+| `public/photos/` | a1, a2, a3, a4, a6, a7, hero, s1 to s6 (stock photos of homes and plots in India), look-<id> and plan-<id> (rendered) |
 | `PHOTOS.md` | Source and licence of every photo |
 | `vite.config.ts` | Base path `/Aashiyana/` and the Content Security Policy added at build |
 | `.github/workflows/pages.yml` | Test, type check, build and deploy on every push |
@@ -78,6 +79,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-22: redesign and new opening. The 3D house intro (`loader3d.ts`) is replaced by an instant drawn opening (`Loader.tsx`, `open.css`). The photos were of European and American buildings; they are now public-domain photos of apartments, houses and plots in India, two of them of open land in Bokaro Steel City (`PHOTOS.md`). Home has a facts strip and a "Homes you can choose from" photo bento (`real.tsx`); the Gallery lists two more photos. Base font size is 106.25%. Checked: tsc, 5 tests, build, axe 0 on all 5 pages at 1280 and 390, no sideways scroll 320 to 2560. Not tested: real iPhone, Mac or Android devices.
 - 2026-12-22: `recover.ts` (a build plugin) adds `recover.js` to every page: if a script or stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself instead of staying blank.
 - 2026-12-22: Retina and other high-density screens: the 3D canvases were drawn too big (zoomed and pushed to the bottom right, loading screen included). They now fit their boxes.
 - 2026-12-21: Phone header. The row of page links that slid off the screen is gone. Below 768px one menu button opens a panel with every page, the opening hours, Call and WhatsApp (`src/PhoneMenu.tsx`, `src/menu.css`; page names, icons and hints are listed in `PhoneMenu.tsx`). Page headings have a stronger shade behind them on phones, and touch screens no longer read "Hover a picture".

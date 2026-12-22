@@ -11,6 +11,7 @@ import { EmiCalculator, STATS, WORDS } from "./extras";
 import { can3D } from "./wants3d";
 import { Town } from "./Town";
 import { Tour } from "./Tour";
+import { Facts, Kinds } from "./real";
 
 type Listing = (typeof PLACE.listings)[number];
 type Deal = "all" | "buy" | "rent";
@@ -112,6 +113,7 @@ export default function App() {
       </section>
 
       <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
+      <Facts />
 
             <section className="wrap py-14">
               <h2 className="title" data-reveal>Where would you like to start?</h2>
@@ -126,6 +128,7 @@ export default function App() {
               </ul>
             </section>
 
+        <Kinds />
         <Stats items={STATS} />
         <EmiCalculator />
         <Marquee words={WORDS} />
@@ -218,7 +221,7 @@ export default function App() {
         {page === "gallery" && (
           <>
             <Head title="Gallery" text="Homes, plans and places." image="s6" />
-            <Gallery names={["hero", "look-a1", "look-a2", "a1", "plan-a3", "look-a3", "a2", "look-a5", "s1", "plan-a2", "a3", "look-a6", "s2", "look-a7", "a6", "plan-a4", "s3", "look-a4", "s4", "s5", "s6"]} />
+            <Gallery names={["hero", "look-a1", "look-a2", "a1", "plan-a3", "look-a3", "a2", "look-a5", "s1", "plan-a2", "a3", "look-a6", "s2", "look-a7", "a6", "plan-a4", "s3", "look-a4", "s4", "a4", "s5", "a7", "s6"]} />
             <Band image="s1" title="Found one you like?"><a href={href("properties/")}>See properties</a></Band>
           </>
         )}

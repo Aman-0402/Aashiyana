@@ -1,21 +1,18 @@
 # Photo credits
 
-Stock photos in the public domain or CC0, used as placeholders. They do not show this business.
+Stock photos in the public domain or CC0 (homes and plots in India, Bokaro Steel City among them), used as placeholders. They do not show this business or its listings.
 Replace them with the owner's own photos.
 
 | File | Licence | Source |
 |---|---|---|
-| hero.webp | CC0 | https://commons.wikimedia.org/wiki/File:Villa-Mus%C3%A9e_H%C3%A9bert.jpg |
-| a1.webp | CC0 | https://commons.wikimedia.org/wiki/File:Alms_Memorial_Hall,_DAAP,_University_of_Cincinnati,_CUF,_Cincinnati,_OH_-_47756633812.jpg |
-| a2.webp | CC0 | https://commons.wikimedia.org/wiki/File:The_Mackintosh_House_(50418845571).jpg |
-| a3.webp | CC0 | https://commons.wikimedia.org/wiki/File:Poplar_forest_outside.jpg |
-| s1.webp | CC0 | https://commons.wikimedia.org/wiki/File:Villa_Bosch_05.jpg |
-| s2.webp | CC0 | https://commons.wikimedia.org/wiki/File:Villa-Mus%C3%A9e_H%C3%A9bert.jpg |
-| s3.webp | CC0 | https://commons.wikimedia.org/wiki/File:Alms_Memorial_Hall,_DAAP,_University_of_Cincinnati,_CUF,_Cincinnati,_OH_-_47756633812.jpg |
-| s4.webp | CC0 | https://commons.wikimedia.org/wiki/File:Poplar_forest_outside.jpg |
-| s5.webp | CC0 | https://commons.wikimedia.org/wiki/File:Italian_garden_of_Villa_Medici_del_Vascello,_2024.jpg |
-| s6.webp | CC0 | https://commons.wikimedia.org/wiki/File:Alms_Memorial_Hall,_DAAP,_University_of_Cincinnati,_CUF,_Cincinnati,_OH_-_46892370825.jpg |
-| a6.webp | CC0 | https://commons.wikimedia.org/wiki/File:Babcock_Theatre_Building,_Apartment_Kitchen,_Billings_MT,_2026.jpg |
+| hero.webp, s1.webp | Public domain | https://commons.wikimedia.org/wiki/File:Kumar_Shantiniketan.JPG |
+| a1.webp, s2.webp | Public domain | https://commons.wikimedia.org/wiki/File:Kubera_Sankul_copy_1.jpg |
+| a2.webp, s3.webp | Public domain | https://commons.wikimedia.org/wiki/File:Hillscape.jpg |
+| a3.webp, s4.webp | CC0 | https://commons.wikimedia.org/wiki/File:Adakkapputhur_House.JPG |
+| a4.webp | CC0 | https://commons.wikimedia.org/wiki/File:Bokaro_Steel_City.jpg |
+| s6.webp | CC0 | https://commons.wikimedia.org/wiki/File:Bokaro_Steel_City_1.jpg |
+| a6.webp | CC0 | https://commons.wikimedia.org/wiki/File:Housing_unit_construction.jpg |
+| a7.webp, s5.webp | CC0 | https://commons.wikimedia.org/wiki/File:Chirayil_Tharavaadu.jpg |
 
 The `look-*.webp` and `plan-*.webp` pictures are not photos: they are rendered from this site's own 3D models
 (`src/stills.ts`). They show no real property.
