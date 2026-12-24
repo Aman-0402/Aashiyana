@@ -117,3 +117,7 @@ console and save the pictures to `public/photos/`.
 - Real business name, phone number, address and prices from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones. Real floor plans, if the client has them, in place of the drawn ones.
 - Speed budget and uptime monitoring are not set up; not yet tried with a screen reader.
+
+## Copyright header
+
+Every source file starts with the copyright notice from LICENSE (`/*! ... */` in ts, tsx, js, mjs and css; an HTML comment in html). Put the same notice at the top of every new file and never remove it. Keep `LICENSE`, the README section and the package.json author and license fields.
