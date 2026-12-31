@@ -296,6 +296,7 @@ export default function App() {
           </nav>
           <p className="md:text-right">Website by <a className="font-bold text-white underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
         </div>
+        <p className="wrap mt-6"><span className="block max-w-2xl">On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours.</span></p>
       </footer>
 
       <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 flex gap-2 border-t border-line bg-white p-3 md:hidden">
